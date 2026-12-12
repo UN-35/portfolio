@@ -1,0 +1,88 @@
+:root { --ink:#0b0b0c; --sans:"Instrument Sans",system-ui,sans-serif; --big:"Anton",Impact,"Arial Narrow",sans-serif; }
+* { box-sizing:border-box }
+html { -webkit-text-size-adjust:100% }
+body { margin:0; font:400 18px/1.55 var(--sans); color:var(--ink); background:#fff }
+button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer }
+a { color:inherit; text-underline-offset:.2em; text-decoration-thickness:1px }
+a:hover, button:hover { text-decoration:underline; text-underline-offset:.2em }
+:focus-visible { outline:2px solid currentColor; outline-offset:4px; border-radius:2px }
+svg { fill:currentColor }
+
+/* ── ceiling light: every project, plainly lit ── */
+#list { max-width:1180px; margin:0 auto; padding:clamp(88px,12vw,150px) clamp(20px,5vw,56px) 120px }
+#list h1 { font:400 clamp(58px,12.2vw,164px)/.98 var(--big); text-transform:uppercase; margin:0 0 .28em; letter-spacing:-.005em; text-wrap:balance }
+#list h2 { font:400 clamp(36px,5vw,62px)/1.05 var(--big); margin:0 0 .3em; text-wrap:balance }
+#list p { margin:0 0 .8em; max-width:60ch; text-wrap:pretty }
+#list .line { font-size:clamp(20px,2.1vw,25px); line-height:1.35; font-weight:500; max-width:36ch }
+#list .stack { color:#5d5d63; font-size:16px }
+#list .links { display:flex; flex-wrap:wrap; gap:4px 22px; align-items:baseline; font-weight:600 }
+#list .links small { flex-basis:100%; font-weight:400; font-size:15px; color:#5d5d63 }
+#list article, #list footer { display:grid; grid-template-columns:minmax(120px,250px) minmax(0,1fr); gap:clamp(28px,7vw,100px); padding-top:clamp(72px,10vw,130px) }
+.sil { width:100%; height:clamp(120px,20vw,230px); overflow:visible }
+.shots { margin-top:32px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 18px }
+.shots figure { margin:0 }
+.shots a { display:block; cursor:zoom-in }
+.shots:not(.tall) figure:first-child { grid-column:1/-1 }
+.shots:not(.tall) figure:nth-child(2):last-child { grid-column:1/-1 }
+.shots.tall { grid-template-columns:repeat(3,minmax(0,230px)) }
+.shots img { width:100%; height:auto; display:block; border-radius:8px; box-shadow:0 0 0 1px #0000001a }
+.shots figcaption { margin-top:8px; font-size:15px; line-height:1.4; color:#5d5d63; text-wrap:balance }
+#list .credit { margin:18px 0 0; font-size:14px; color:#5d5d63 }
+@media (max-width:640px) {
+  #list article, #list footer { grid-template-columns:1fr; gap:26px }
+  .sil { width:150px; height:120px }
+  .shots:not(.tall) { grid-template-columns:minmax(0,1fr) }
+  .shots.tall { gap:20px 10px }
+}
+
+/* ── dark: the sculpture room ── */
+#stage { display:none }
+#tools { display:none; position:fixed; z-index:5; top:max(18px,env(safe-area-inset-top)); right:clamp(16px,2.4vw,32px); gap:22px; font-size:15px; font-weight:500 }
+.js #tools { display:flex }
+.dark { background:#050506; overflow:hidden }
+.dark body { background:#050506; overflow:hidden }
+.dark #list { display:none }
+.dark #stage { display:block; position:fixed; inset:0; color:#fff }
+.dark #tools { color:#fff }
+html:not(.dark) #sound { display:none }
+html:not(.dark) #tools button { background:var(--ink); color:#fff; padding:7px 14px; border-radius:99px }
+#stage canvas { position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none }
+.on #stage canvas { cursor:none }
+#stage::after { content:""; position:absolute; inset:auto 0 0; height:40%; background:linear-gradient(#0000,#000000b0); pointer-events:none }
+#stage button, #tools button { min-height:32px }
+#stage ::selection { background:#fff; color:#000 }
+
+#stage::before { content:""; position:absolute; inset:0 0 auto; height:22%; background:linear-gradient(#00000070,#0000); pointer-events:none; z-index:1 }
+#rooms, #hint, .dark #tools { text-shadow:0 0 10px #00000080, 0 1px 2px #00000066 }
+#rooms, #cap, #hint { opacity:0; visibility:hidden; transition:opacity .6s, visibility .6s; z-index:2 }
+.on #rooms, .on #cap, .on #hint { opacity:1; visibility:visible }
+#rooms { position:absolute; top:max(18px,env(safe-area-inset-top)); left:clamp(16px,2.4vw,32px); display:flex; gap:clamp(12px,1.5vw,24px); font-size:15px; font-weight:500 }
+#rooms button { opacity:.86; white-space:nowrap }
+#rooms button:hover, #rooms [aria-current] { opacity:1 }
+#rooms [aria-current] { text-decoration:underline; text-underline-offset:.35em; text-decoration-thickness:2px }
+@media (max-width:1180px) { #rooms { display:none } }
+
+#cap { position:absolute; inset:auto 0 0; padding:0 clamp(16px,2.4vw,32px) max(26px,env(safe-area-inset-bottom)); display:grid; grid-template-columns:1fr minmax(0,44ch) 1fr; gap:20px; align-items:end; pointer-events:none }
+#cap button, #cap a { pointer-events:auto }
+#cap > button { font-weight:500; justify-self:start; min-height:44px; display:flex; align-items:center; gap:.5em; white-space:nowrap }
+#cap > #next { justify-self:end }
+#text { text-align:center; font-size:19px; line-height:1.4; font-weight:500; transition:opacity .3s; text-wrap:balance }
+#text p { margin:0 }
+#text .links { margin-top:8px; display:flex; flex-wrap:wrap; gap:2px 20px; justify-content:center }
+#text .links a, #text .links button { min-height:32px; display:inline-flex; align-items:center; text-decoration:underline; font-weight:600 }
+#text small { flex-basis:100%; font-size:14px; font-weight:400; opacity:.85 }
+#hint { position:absolute; left:0; right:0; top:clamp(76px,13vh,130px); margin:0; text-align:center; font-size:19px; font-weight:500; pointer-events:none; padding:0 24px; text-wrap:balance }
+@media (max-width:760px) {
+  #cap { grid-template-columns:1fr 1fr; gap:12px 20px } #text { grid-column:1/-1; order:-1; font-size:18px }
+}
+
+#switch { position:absolute; inset:0; width:100%; display:grid; place-items:center; transition:opacity .25s; z-index:1; font-weight:500 }
+#switch:hover { text-decoration:none }
+#switch span { display:grid; justify-items:center; gap:22px }
+#switch b { font-weight:500 }
+#switch i { width:46px; height:78px; border-radius:9px; background:#141416; box-shadow:inset 0 0 0 1px #3a3a41; position:relative }
+#switch i::after { content:""; position:absolute; left:13px; right:13px; top:38px; bottom:12px; border-radius:4px; background:#8b8580; transition:top .08s, bottom .08s }
+#switch:hover i::after { background:#e6e1d8 }
+#switch:focus-visible { outline:none } #switch:focus-visible i { outline:2px solid #fff; outline-offset:5px }
+#switch.go { opacity:0; pointer-events:none } #switch.go i::after { top:12px; bottom:38px }
+@media (prefers-reduced-motion:reduce) { * { transition:none !important } }

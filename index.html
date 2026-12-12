@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Younes Elansari builds things</title>
+<meta name="description" content="One pile of junk, and everything I've built is hiding in it. Move the light: ClipForge, POPY, Matcha, Hypertube, Music Room and more.">
+<meta name="theme-color" content="#050506">
+<link rel="canonical" href="https://ynshost.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ynshost.com/">
+<meta property="og:title" content="Younes Elansari builds things">
+<meta property="og:description" content="One pile of junk, and everything I've built is hiding in it. Move the light.">
+<meta property="og:image" content="https://ynshost.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5a26'/%3E%3Cpath d='M7 6h6l3 8 3-8h6l-6 13v7h-6v-7z' fill='%23100503'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className = 'js dark'</script>
+<script type="importmap">{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+
+<!-- Silhouettes. Used as drawings in the list, and as the shadow targets baked into rooms.bin -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-clipforge" viewBox="0 0 62 100"><path fill-rule="evenodd" d="M11 0H51Q62 0 62 11V89Q62 100 51 100H11Q0 100 0 89V11Q0 0 11 0ZM19 28V72L52 50Z"/></symbol>
+  <symbol id="i-popy" viewBox="0 0 110 100"><path fill-rule="evenodd" d="M6 0L38 22Q55 17 72 22L104 0Q111 34 100 57Q88 80 55 100Q22 80 10 57Q-1 34 6 0ZM29 51A7.5 7.5 0 1 0 44 51A7.5 7.5 0 1 0 29 51ZM66 51A7.5 7.5 0 1 0 81 51A7.5 7.5 0 1 0 66 51ZM15 63Q36 64 48 89Q26 80 15 63ZM95 63Q74 64 62 89Q84 80 95 63ZM13 13L27 24Q18 29 15 38ZM97 13L83 24Q92 29 95 38Z"/></symbol>
+  <symbol id="i-matcha" viewBox="0 0 118 100"><g fill="none" stroke="currentColor" stroke-width="8"><path d="M38 0Q28 10 38 19T38 40M62 0Q52 10 62 19T62 40"/><path d="M90 46H99A14 14 0 0 1 99 74H86" stroke-width="9"/></g><path fill-rule="evenodd" d="M8 36H92V62Q92 88 66 89H34Q8 88 8 62ZM50 82Q28 67 28 56Q28 46 38 46Q46 46 50 53Q54 46 62 46Q72 46 72 56Q72 67 50 82Z"/><path d="M0 88H100Q98 100 84 100H16Q2 100 0 88Z"/></symbol>
+  <symbol id="i-hypertube" viewBox="0 0 122 100"><path fill-rule="evenodd" d="M50 0A50 50 0 1 0 50 100H116Q122 100 122 94V88H82A50 50 0 0 0 50 0ZM38 21A12 12 0 1 0 62 21A12 12 0 1 0 38 21ZM66 41A12 12 0 1 0 90 41A12 12 0 1 0 66 41ZM55 73A12 12 0 1 0 79 73A12 12 0 1 0 55 73ZM21 73A12 12 0 1 0 45 73A12 12 0 1 0 21 73ZM10 41A12 12 0 1 0 34 41A12 12 0 1 0 10 41Z"/></symbol>
+  <symbol id="i-musicroom" viewBox="0 0 92 98"><path d="M25 12L88 0V74H76V24L37 31V84H25Z"/><ellipse cx="19" cy="83" rx="19" ry="14.5" transform="rotate(-12 19 83)"/><ellipse cx="70" cy="72" rx="19" ry="14.5" transform="rotate(-12 70 72)"/></symbol>
+  <symbol id="i-lemin" viewBox="0 0 100 100"><ellipse cx="50" cy="23" rx="14" ry="12"/><ellipse cx="50" cy="44" rx="10.5" ry="14"/><ellipse cx="50" cy="76" rx="18" ry="24"/><path fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" d="M44 15L36 7L24 0M56 15L64 7L76 0M42 38L22 32L8 14M58 38L78 32L92 14M42 45L20 48L3 42M58 45L80 48L97 42M43 52L22 66L12 90M57 52L78 66L88 90"/></symbol>
+  <symbol id="i-travel" viewBox="0 0 100 100"><path d="M50 33Q27 -6 1 24Q29 18 50 33ZM50 33Q73 -6 99 24Q71 18 50 33ZM51 33Q10 18 8 56Q23 34 51 33ZM49 33Q90 18 92 56Q77 34 49 33ZM50 34Q33 12 50 0Q67 12 50 34Z"/><path fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="round" d="M50 28Q45 46 51 62L35 76L31 95H17M50 60L67 72L80 92L92 86"/></symbol>
+  <symbol id="i-beatz" viewBox="0 0 112 100"><path fill="none" stroke="currentColor" stroke-width="13" d="M14 66V52A42 45.5 0 0 1 98 52V66"/><rect y="52" width="28" height="48" rx="11"/><rect x="84" y="52" width="28" height="48" rx="11"/></symbol>
+  <symbol id="i-hello" viewBox="0 0 94 100"><g fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round"><path d="M38 52L31 12M52 50V7M65 52L72 12M75 60L87 29M34 76L8 50"/></g><path d="M31 50H82V72Q82 100 56 100Q36 100 30 78Z"/></symbol>
+</svg>
+
+<!-- The list. Plain HTML, always in the page: it is what you get under the ceiling light. -->
+<main id="list">
+  <header class="room" id="home" data-name="Younes" data-word="YOUNES" data-word2="BUILDS" data-a="#ff652f" data-b="#1c53ff">
+    <h1>Younes Elansari builds things</h1>
+    <p class="line">One pile of junk. Everything I’ve built is hiding in it.</p>
+    <p class="more">Desktop apps, a mobile game, websites, and the kind of C program that makes ants walk in the right order. Some are products, some are projects from the 42 curriculum.</p>
+  </header>
+
+  <article class="room" id="clipforge" data-name="ClipForge" data-word="CLIPFORGE" data-icon="i-clipforge" data-a="#ff7a1c" data-b="#ff2f86">
+    <svg class="sil"><use href="#i-clipforge"/></svg>
+    <div>
+      <h2>ClipForge</h2>
+      <p class="line">Turns hours of stream recordings into vertical clips, on your own computer.</p>
+      <p class="more">A long stream hides a few good minutes. ClipForge finds them. It listens for moments that are louder than that streamer’s normal, for laughter and shouting, for excited words, and it watches for motion, flashes and sudden cuts. Every moment gets a score and a plain reason why.</p>
+      <p class="more">Pick one and it becomes a 1080×1920 video: the crop follows the action, captions are timed to the speech, and you can trim, restyle or swap the layout before exporting. If you want a second opinion, Claude can review the transcript and frames.</p>
+      <p class="more">Everything heavy runs on your own computer, so footage is never uploaded. Around it I built the rest of a product: a Windows installer, accounts, device sign-in and subscriptions. The Windows version is out now, and macOS is coming.</p>
+      <p class="stack">Python, FastAPI, FFmpeg, faster-whisper, Claude, React, Supabase</p>
+      <p class="links"><a href="https://clipforge.ynshost.com">clipforge.ynshost.com</a></p>
+      <div class="shots">
+        <figure><a href="img/clipforge-1.jpg" target="_blank" rel="noopener"><img src="img/clipforge-1.jpg" width="1500" height="937" loading="lazy" alt="ClipForge highlights page with scored moments from a film"></a><figcaption>Every moment it found, scored, with the reason</figcaption></figure>
+        <figure><a href="img/clipforge-2.jpg" target="_blank" rel="noopener"><img src="img/clipforge-2.jpg" width="1500" height="937" loading="lazy" alt="ClipForge Clip Studio with a vertical video preview and trim controls"></a><figcaption>The studio: trim, captions, and a crop that follows the action</figcaption></figure>
+        <figure><a href="img/clipforge-3.jpg" target="_blank" rel="noopener"><img src="img/clipforge-3.jpg" width="1506" height="812" loading="lazy" alt="ClipForge website: Turn your streams into viral vertical clips"></a><figcaption>The website, clipforge.ynshost.com</figcaption></figure>
+      </div>
+      <p class="credit">Footage: Cosmos Laundromat © Blender Foundation, CC BY.</p>
+    </div>
+  </article>
+
+  <article class="room" id="popy" data-name="POPY" data-word="POPY" data-icon="i-popy" data-a="#ffab45" data-b="#8a4bff">
+    <svg class="sil"><use href="#i-popy"/></svg>
+    <div>
+      <h2>POPY: The World Inside</h2>
+      <p class="line">A puzzle game about a small fox, and the worlds inside a lamp, a teapot and a clock.</p>
+      <p class="more">Popy is a small fox who fixes things from the inside. Turn the lamp’s switch on the table, zoom in, and the sun rises over the town living in it. Every puzzle works on that link: change the object and its world reacts, change the world and the object does too.</p>
+      <p class="more">There are 40 handcrafted levels in three chapters: a lamp, a teapot and a clock. No timers, no lives and no way to lose. Every move can be undone, hints look at where you actually are in the puzzle, and the whole game can be played with the sound off.</p>
+      <p class="more">The art and music are made by the game’s own code, and a solver checks that every level can be finished. It plays offline and is coming soon to Google Play.</p>
+      <p class="stack">Godot 4, GDScript, Android</p>
+      <p class="links"><a href="https://popy.ynshost.com">popy.ynshost.com</a></p>
+      <div class="shots tall">
+        <figure><a href="img/popy-1.jpg" target="_blank" rel="noopener"><img src="img/popy-1.jpg" width="540" height="960" loading="lazy" alt="POPY level: a table lamp seen through a magnifying glass"></a><figcaption>The lamp</figcaption></figure>
+        <figure><a href="img/popy-2.jpg" target="_blank" rel="noopener"><img src="img/popy-2.jpg" width="540" height="960" loading="lazy" alt="POPY level: a clockwork town at sunset"></a><figcaption>The clock</figcaption></figure>
+        <figure><a href="img/popy-3.jpg" target="_blank" rel="noopener"><img src="img/popy-3.jpg" width="540" height="960" loading="lazy" alt="POPY: World restored screen"></a><figcaption>A world put right</figcaption></figure></div>
+    </div>
+  </article>
+
+  <article class="room" id="matcha" data-name="Matcha" data-word="MATCHA" data-icon="i-matcha" data-a="#a6dd35" data-b="#ff5c8f">
+    <svg class="sil"><use href="#i-matcha"/></svg>
+    <div>
+      <h2>Matcha</h2>
+      <p class="line">A dating app with live chat and calls, where every SQL query is written by hand.</p>
+      <p class="more">A complete dating app: profiles with photos and interests, suggestions ranked by distance, shared tastes and popularity, then swipe or browse. When two people like each other, a live chat opens, with voice and video calls and a way to plan the actual date.</p>
+      <p class="more">The rule of the project was to lean on as little as possible. Every SQL query is written by hand, with no ORM. Sessions, password hashing and sign-in with Google or 42 are built without an auth library. There’s also a map of who’s nearby, which only shows approximate positions, and a photo editor.</p>
+      <p class="more">A 42 team project.</p>
+      <p class="stack">Next.js, React, TypeScript, SQLite, Server-Sent Events</p>
+      <p class="links"><a href="https://matcha.ynshost.com">matcha.ynshost.com</a> <small>Runs from my own machine, so it may be asleep</small></p>
+      <div class="shots">
+        <figure><a href="img/matcha-1.jpg" target="_blank" rel="noopener"><img src="img/matcha-1.jpg" width="1500" height="937" loading="lazy" alt="Matcha discover page showing a grid of illustrated profiles"></a><figcaption>Suggestions, ranked by distance, tastes and popularity</figcaption></figure>
+        <figure><a href="img/matcha-2.jpg" target="_blank" rel="noopener"><img src="img/matcha-2.jpg" width="1500" height="937" loading="lazy" alt="Matcha chat between two matched profiles"></a><figcaption>Live chat, with calls one tap away</figcaption></figure>
+        <figure><a href="img/matcha-3.jpg" target="_blank" rel="noopener"><img src="img/matcha-3.jpg" width="1500" height="937" loading="lazy" alt="Matcha map with nearby profiles"></a><figcaption>Who’s around, at approximate positions</figcaption></figure>
+      </div>
+      <p class="credit">Demo accounts with illustrated faces. Nobody here is real. Map © OpenStreetMap contributors.</p>
+    </div>
+  </article>
+
+  <article class="room" id="hypertube" data-name="Hypertube" data-word="HYPERTUBE" data-icon="i-hypertube" data-a="#ff3030" data-b="#1fc4c9">
+    <svg class="sil"><use href="#i-hypertube"/></svg>
+    <div>
+      <h2>Hypertube</h2>
+      <p class="line">Press play on a film while it is still downloading over BitTorrent.</p>
+      <p class="more">BitTorrent downloads a file in random order, and that’s useless if you want to watch it now. Hypertube asks for the pieces in the order you’ll need them, so a film starts after the first few megabytes. Jump ahead and it changes its mind about what to fetch next.</p>
+      <p class="more">Formats a browser can’t play are converted while they stream, and subtitles are found and added. Search, filters, watch history, comments, sign-in with 42 or GitHub, and a public API sit around it. Films nobody has watched for a month are cleaned up.</p>
+      <p class="more">It only searches legal sources: the Internet Archive and Blender’s open films. Built for the 42 curriculum.</p>
+      <p class="stack">Python, FastAPI, libtorrent, FFmpeg, PostgreSQL, React, Docker</p>
+      <p class="links"><a href="https://hypertube.ynshost.com">hypertube.ynshost.com</a> <a href="https://github.com/UN-35/Hypertube">Source</a> <small>Runs from my own machine, so it may be asleep</small></p>
+      <div class="shots">
+        <figure><a href="img/hypertube-1.jpg" target="_blank" rel="noopener"><img src="img/hypertube-1.jpg" width="1500" height="937" loading="lazy" alt="Hypertube player showing a film while it is still downloading"></a><figcaption>Playing, while the rest is still downloading</figcaption></figure>
+        <figure><a href="img/hypertube-2.jpg" target="_blank" rel="noopener"><img src="img/hypertube-2.jpg" width="1500" height="937" loading="lazy" alt="Hypertube film library filtered to animation"></a><figcaption>The library, filtered to animation</figcaption></figure>
+      </div>
+      <p class="credit">Film playing: Cosmos Laundromat © Blender Foundation, CC BY.</p>
+    </div>
+  </article>
+
+  <article class="room" id="musicroom" data-name="Music Room" data-word="MUSICROOM" data-icon="i-musicroom" data-a="#19c48a" data-b="#7a4dff" data-dance>
+    <svg class="sil"><use href="#i-musicroom"/></svg>
+    <div>
+      <h2>Music Room</h2>
+      <p class="line">A party app where the whole room votes on the next song.</p>
+      <p class="more">One phone plays the music and everyone in the room decides what’s next. Suggest a track, vote, and the queue reorders itself on every screen at once. Friends can also build a playlist together at the same moment, or hand each other the controls of a speaker.</p>
+      <p class="more">The hard part is people tapping at the same time, so votes and edits are built to survive that, plus lost connections and repeated taps. We load-tested it with 1,600 people at once on a single 8 GB laptop: 95% of requests came back within 22 milliseconds, with no unexpected failures.</p>
+      <p class="more">A 42 team project.</p>
+      <p class="stack">Flutter, NestJS, TypeScript, PostgreSQL, Redis, WebSockets</p>
+      <p class="links"><a href="https://github.com/UN-35/Music_Room">Source</a></p>
+      <div class="shots tall">
+        <figure><a href="img/musicroom-1.jpg" target="_blank" rel="noopener"><img src="img/musicroom-1.jpg" width="640" height="1385" loading="lazy" alt="Music Room home screen playing a track"></a><figcaption>Now playing</figcaption></figure>
+        <figure><a href="img/musicroom-2.jpg" target="_blank" rel="noopener"><img src="img/musicroom-2.jpg" width="640" height="1385" loading="lazy" alt="Music Room event with a live ranking of suggested tracks"></a><figcaption>The room votes</figcaption></figure>
+        <figure><a href="img/musicroom-3.jpg" target="_blank" rel="noopener"><img src="img/musicroom-3.jpg" width="640" height="1385" loading="lazy" alt="Music Room shared playlist with four tracks"></a><figcaption>A playlist everyone edits</figcaption></figure>
+      </div>
+      <p class="credit">Demo tracks and artists are made up.</p>
+    </div>
+  </article>
+
+  <article class="room" id="lem-in" data-name="Lem-in" data-word="LEM-IN" data-icon="i-lemin" data-a="#ffb01f" data-b="#58c43a" data-ants>
+    <svg class="sil"><use href="#i-lemin"/></svg>
+    <div>
+      <h2>Lem-in</h2>
+      <p class="line">Gets a whole ant colony across a maze in the fewest possible turns.</p>
+      <p class="more">You have an ant colony, a map of rooms and tunnels, and one rule: one ant per room at a time. Get them all across in as few turns as possible. The shortest path is often the wrong answer, because with enough ants, several longer paths win.</p>
+      <p class="more">My program treats it as a minimum-cost flow. It can take back part of a path it already chose if that opens a better combination, then works out how many ants to send down each one. Maps with thousands of rooms take well under a second, and on random small maps it matched a brute-force search.</p>
+      <p class="more">It comes with a visualizer, so you can watch them walk in the terminal.</p>
+      <p class="stack">C, graph algorithms</p>
+      <p class="links"><a href="https://github.com/UN-35/Lem_in">Source</a></p>
+      <div class="shots">
+        <figure><a href="img/lemin-1.jpg" target="_blank" rel="noopener"><img src="img/lemin-1.jpg" width="1500" height="937" loading="lazy" alt="Terminal showing ants moving along paths between rooms"></a><figcaption>40 ants, 54 rooms between nest and food, 17 turns. This is turn 8</figcaption></figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="room" id="travel" data-name="Not a Tree" data-word="TRAVEL" data-icon="i-travel" data-a="#ff6a3c" data-b="#3a4dff">
+    <svg class="sil"><use href="#i-travel"/></svg>
+    <div>
+      <h2>Travel, you are not a tree</h2>
+      <p class="line">A website for a private driver in Marrakech. You can move, so go.</p>
+      <p class="more">A site for a private driver in Marrakech, and a small nudge to leave the house. It covers day trips to the desert, the mountains and the coast, airport transfers, and prices agreed before you go.</p>
+      <p class="more">Booking takes a short form that writes the WhatsApp message for you, because that’s where the conversation happens anyway. It speaks English, French, Spanish and Dutch, has a light and a dark theme, and is made without any framework.</p>
+      <p class="stack">HTML, CSS, JavaScript</p>
+      <div class="shots">
+        <figure><a href="img/travel-1.jpg" target="_blank" rel="noopener"><img src="img/travel-1.jpg" width="1500" height="937" loading="lazy" alt="Travel, you are not a tree: home page"></a><figcaption>The front door</figcaption></figure>
+        <figure><a href="img/travel-2.jpg" target="_blank" rel="noopener"><img src="img/travel-2.jpg" width="1500" height="937" loading="lazy" alt="Excursions from Marrakech shown as cards"></a><figcaption>Pick a horizon</figcaption></figure>
+        <figure><a href="img/travel-3.jpg" target="_blank" rel="noopener"><img src="img/travel-3.jpg" width="1500" height="937" loading="lazy" alt="How booking works, in the dark theme"></a><figcaption>Booked in three messages, dark theme</figcaption></figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="room" id="beatz" data-name="BeatZ" data-word="BEATZ" data-icon="i-beatz" data-a="#ff3fa4" data-b="#23b5ff" data-dance>
+    <svg class="sil"><use href="#i-beatz"/></svg>
+    <div>
+      <h2>BeatZ</h2>
+      <p class="line">I make rap beats too. Press play and the light keeps time.</p>
+      <p class="more">I make boom bap and rap beats, with drums, a dirty 808, a riff and something dark underneath. The picture below is one of them, drawn note by note from its project file.</p>
+      <p class="more">The beat on this page isn’t a recording. Your browser plays it live at 98 BPM, and the light follows.</p>
+      <p class="links"><button type="button" data-beat>Play the beat</button></p>
+      <div class="shots">
+        <figure><a href="img/beatz-1.jpg" target="_blank" rel="noopener"><img src="img/beatz-1.jpg" width="1500" height="937" loading="lazy" alt="Arrangement of a 98 BPM beat: drums, hats, 808, riffs and drone across 64 bars"></a><figcaption>98 BPM, 64 bars, 1,703 notes</figcaption></figure>
+      </div>
+    </div>
+  </article>
+
+  <footer class="room" id="hello" data-name="Hello" data-word="HELLO" data-icon="i-hello" data-a="#ffc85a" data-b="#ff4a2b">
+    <svg class="sil"><use href="#i-hello"/></svg>
+    <div>
+      <h2>Say hello</h2>
+      <p class="line">That’s the whole pile. Want to build something with me?</p>
+      <p class="links"><a href="mailto:elansariunes00@gmail.com">elansariunes00@gmail.com</a> <a href="https://github.com/UN-35">github.com/UN-35</a></p>
+    </div>
+  </footer>
+</main>
+
+<!-- The dark side -->
+<div id="stage" aria-label="Interactive shadow sculpture">
+  <nav id="rooms" aria-label="Projects"></nav>
+  <div id="cap"><button type="button" id="prev"></button><div id="text" aria-live="polite"></div><button type="button" id="next"></button></div>
+  <p id="hint" role="status"></p>
+  <button type="button" id="switch" disabled><span><i></i><b>Hanging the junk…</b></span></button>
+</div>
+<div id="tools"><button type="button" id="sound" aria-pressed="true">Sound on</button><button type="button" id="ceiling" aria-pressed="false">Ceiling light</button></div>
+</body>
+</html>
