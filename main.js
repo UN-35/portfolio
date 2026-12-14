@@ -39,6 +39,17 @@ setInterval(() => { if (!beatOn || !ac) return; while (beatStart + beatStep*STEP
   beatStep++; } }, 60);
 document.addEventListener('click', e => { if (e.target.closest('[data-beat]')) setBeat(!beatOn); });
 
+/* ───────── screenshots pop up over the list; arrows walk through that project's pictures ───────── */
+const pop = $('#pop'); let set = [], at = 0;
+function showShot(i) {
+  at = (i + set.length) % set.length; const a = set[at], src = $('img', a), img = $('img', pop);
+  img.src = a.href; img.alt = src.alt; $('span', pop).textContent = $('figcaption', a.parentNode).textContent;
+  $$('[data-go]', pop).forEach(b => b.hidden = set.length < 2);
+}
+$$('.shots').forEach(g => g.addEventListener('click', e => { const a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); set = $$('a', g); showShot(set.indexOf(a)); pop.showModal(); }));
+pop.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) showShot(at + +b.dataset.go); else if (!e.target.closest('p')) pop.close(); });
+pop.addEventListener('keydown', e => { const d = { ArrowLeft:-1, ArrowRight:1 }[e.key]; if (d) { e.preventDefault(); showShot(at + d); } });
+
 start().catch(err => { console.error(err); root.classList.remove('dark'); $('#tools').remove(); }); // no WebGL? the list is the site
 
 async function start() {
