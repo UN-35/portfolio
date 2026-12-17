@@ -1,4 +1,4 @@
-:root { --ink:#0b0b0c; --sans:"Instrument Sans",system-ui,sans-serif; --big:"Anton",Impact,"Arial Narrow",sans-serif; }
+:root { --ink:#0b0b0c; --sans:"Space Grotesk",system-ui,sans-serif; --big:"Anton",Impact,"Arial Narrow",sans-serif; }
 * { box-sizing:border-box }
 html { -webkit-text-size-adjust:100% }
 body { margin:0; font:400 18px/1.55 var(--sans); color:var(--ink); background:#fff }
@@ -56,12 +56,14 @@ html:has(#pop[open]) { overflow:hidden }
 html:not(.dark) #sound { display:none }
 html:not(.dark) #tools button { background:var(--ink); color:#fff; padding:7px 14px; border-radius:99px }
 #stage canvas { position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none }
-.on #stage canvas { cursor:none }
-#stage::after { content:""; position:absolute; inset:auto 0 0; height:40%; background:linear-gradient(#0000,#000000b0); pointer-events:none }
+.on #stage canvas, .dark.on.mouse, .dark.on.mouse * { cursor:none }
+#stage::after { content:""; position:absolute; inset:auto 0 0; height:34%; background:linear-gradient(#0000,#00000070); pointer-events:none }
 #stage button, #tools button { min-height:32px }
 #stage ::selection { background:#fff; color:#000 }
 
-#stage::before { content:""; position:absolute; inset:0 0 auto; height:22%; background:linear-gradient(#00000070,#0000); pointer-events:none; z-index:1 }
+#stage::before { content:""; position:absolute; inset:0 0 auto; height:22%; background:linear-gradient(#000000a0,#0000); pointer-events:none; z-index:1 }
+/* the bulb lights up whatever it touches */
+#stage button:hover, #stage a:hover, .dark #tools button:hover { text-shadow:0 0 14px #ffe9c4, 0 0 2px #fff; opacity:1 }
 #rooms, #hint, .dark #tools { text-shadow:0 0 10px #00000080, 0 1px 2px #00000066 }
 #rooms, #cap, #hint { opacity:0; visibility:hidden; transition:opacity .6s, visibility .6s; z-index:2 }
 .on #rooms, .on #cap, .on #hint { opacity:1; visibility:visible }
@@ -73,14 +75,16 @@ html:not(.dark) #tools button { background:var(--ink); color:#fff; padding:7px 1
 
 #cap { position:absolute; inset:auto 0 0; padding:0 clamp(16px,2.4vw,32px) max(26px,env(safe-area-inset-bottom)); display:grid; grid-template-columns:1fr minmax(0,44ch) 1fr; gap:20px; align-items:end; pointer-events:none }
 #cap button, #cap a { pointer-events:auto }
-#cap > button { font-weight:500; justify-self:start; min-height:44px; display:flex; align-items:center; gap:.5em; white-space:nowrap }
+#cap > button { text-shadow:0 0 14px #000, 0 1px 2px #000; font-weight:500; justify-self:start; min-height:44px; display:flex; align-items:center; gap:.5em; white-space:nowrap }
 #cap > #next { justify-self:end }
-#text { text-align:center; font-size:19px; line-height:1.4; font-weight:500; transition:opacity .3s; text-wrap:balance }
+#text { text-align:center; font-size:19px; line-height:1.4; font-weight:500; transition:opacity .3s; text-wrap:balance; text-shadow:0 0 18px #000, 0 0 6px #000000c0, 0 1px 2px #000 }
 #text p { margin:0 }
+#text h2 { margin:0 0 6px; font:400 clamp(30px,3.4vw,46px)/1 var(--big); text-transform:uppercase; letter-spacing:.02em }
 #text .links { margin-top:8px; display:flex; flex-wrap:wrap; gap:2px 20px; justify-content:center }
 #text .links a, #text .links button { min-height:32px; display:inline-flex; align-items:center; text-decoration:underline; font-weight:600 }
 #text small { flex-basis:100%; font-size:14px; font-weight:400; opacity:.85 }
-#hint { position:absolute; left:0; right:0; top:clamp(76px,13vh,130px); margin:0; text-align:center; font-size:19px; font-weight:500; pointer-events:none; padding:0 24px; text-wrap:balance }
+#hint { position:absolute; left:50%; top:clamp(76px,13vh,130px); translate:-50% 0; width:max-content; max-width:calc(100% - 40px); margin:0; text-align:center; font-size:18px; font-weight:500; pointer-events:none; padding:9px 20px; border-radius:99px; background:#000000a8; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); text-wrap:balance }
+#hint:empty { padding:0 }
 @media (max-width:760px) {
   #cap { grid-template-columns:1fr 1fr; gap:12px 20px } #text { grid-column:1/-1; order:-1; font-size:18px }
 }

@@ -204,7 +204,7 @@ function stepAnts(now, dt, show) {
 const nav = $('#rooms'), text = $('#text'), prev = $('#prev'), next = $('#next'), hint = $('#hint');
 ROOMS.forEach((r,i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = r.name; b.onclick = () => go(i); nav.append(b); r.tab = b; });
 function caption() {
-  const r = ROOMS[room]; text.replaceChildren(); const p = document.createElement('p'); p.textContent = r.line; text.append(p); if (r.links) text.append(r.links.cloneNode(true));
+  const r = ROOMS[room]; text.replaceChildren(); const h = document.createElement('h2'), p = document.createElement('p'); h.textContent = r.name; h.style.color = r.el.dataset.a; p.textContent = r.line; text.append(h, p); if (r.links) text.append(r.links.cloneNode(true));
   $$('[data-beat]', text).forEach(b => b.textContent = beatOn ? 'Stop the beat' : 'Play the beat');
   ROOMS.forEach((o,i) => i === room ? o.tab.setAttribute('aria-current','true') : o.tab.removeAttribute('aria-current'));
   prev.hidden = room === 0; next.hidden = room === ROOMS.length-1; if (room) prev.textContent = '← ' + ROOMS[room-1].name; if (room < ROOMS.length-1) next.textContent = ROOMS[room+1].name + ' →';
@@ -219,13 +219,22 @@ function go(i, push = true) {
   Object.assign(man, { curl:0, y:0, goal:d, mode: man.mode === 'none' ? 'enter' : 'exit' }); if (man.mode === 'enter') man.x = -d*15; text.style.opacity = 0; setTimeout(() => { caption(); text.style.opacity = ''; }, 280);
 }
 const wide = () => camera.aspect > 1.3, K = () => wide() ? 1.2 : OFF;
-const toAim = e => { if (!on || !dark || e.target.closest?.('button,a,#rooms')) return; idle = 0; aim.set(clamp((e.clientX/innerWidth*2-1)*(wide() ? 26*.2126*camera.aspect/(1+1.2/LX) : 7), -7.5, 7.5), clamp(-(e.clientY/innerHeight*2-1)*5.5+CY, -3.2, 4.6)); };
-addEventListener('pointermove', toAim); renderer.domElement.addEventListener('pointerdown', e => { toAim(e); if (man.mode === 'live') man.jump = 1; });
-addEventListener('keydown', e => { if (!on || !dark || e.metaKey || e.ctrlKey || e.altKey) return; const k = { ArrowLeft:-LX, ArrowRight:LX }[e.key]; if (k) { aim.set(k, 0); idle = 0; } else if (e.key === 'ArrowDown' || e.key === 'PageDown') go(room+1); else if (e.key === 'ArrowUp' || e.key === 'PageUp') go(room-1); else return; e.preventDefault(); });
+// The bulb is the cursor: it sits exactly under the pointer, and buttons are clicked with it.
+const ptr = { x:0, y:0, has:false, ui:false }, ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), hit = new THREE.Vector3();
+const toAim = e => { if (!on || !dark) return; idle = 0; Object.assign(ptr, { x:e.clientX, y:e.clientY, has:true, ui:!!e.target.closest?.('button,a,#rooms,#tools') }); root.classList.toggle('mouse', e.pointerType === 'mouse' && wide()); };
+addEventListener('pointermove', toAim); addEventListener('pointerdown', toAim); renderer.domElement.addEventListener('pointerdown', () => { if (man.mode === 'live') man.jump = 1; });
+function frameCam(x, y) { const z = Math.max(34, (OFF-K()+W/2+.8)/(Math.tan(12*Math.PI/180)*camera.aspect)); camera.position.set(-x/LX*K(), CY+.15+y*.06, z); camera.lookAt(camera.position.x, CY, 0); camera.updateMatrixWorld(); }
+// Where the pointer is at the bulb's depth. Low on the screen the bulb comes forward instead, so it never sinks into the floor.
+function pointerWorld(out) {
+  ndc.set(ptr.x/innerWidth*2-1, 1-ptr.y/innerHeight*2); let y = U.uL.value.y;
+  for (let i = 0; i < 3; i++) { frameCam(0, y); ray.setFromCamera(ndc, camera); const { origin:o, direction:d } = ray.ray; let t = (LZ-o.z)/d.z; if (o.y+d.y*t < FLOOR+.45) t = (FLOOR+.45-o.y)/d.y; out.copy(o).addScaledVector(d, t); y = out.y; }
+  out.x /= 1 + K()/LX; return out; // the camera slides with the bulb, so solve for that too
+}
+addEventListener('keydown', e => { if (!on || !dark || e.metaKey || e.ctrlKey || e.altKey) return; const k = { ArrowLeft:-LX, ArrowRight:LX }[e.key]; if (k) { aim.set(k, 0); idle = 0; ptr.has = false; } else if (e.key === 'ArrowDown' || e.key === 'PageDown') go(room+1); else if (e.key === 'ArrowUp' || e.key === 'PageUp') go(room-1); else return; e.preventDefault(); });
 let wheelSum = 0, wheelLast = 0, wheelGo = 0; addEventListener('wheel', e => { if (!dark || !on) return; const t = performance.now(); if (t-wheelLast > 160) wheelSum = 0; wheelLast = t; wheelSum += e.deltaY; if (Math.abs(wheelSum) > 50 && t-wheelGo > 1300) { wheelGo = t; go(room + Math.sign(wheelSum)); wheelSum = 0; } }, { passive:true });
 addEventListener('hashchange', () => { const i = ROOMS.findIndex(r => '#'+r.id === location.hash); if (i >= 0) go(i, false); });
 const sw = $('#switch'); sw.disabled = false; $('b', sw).textContent = 'Turn on the light'; caption();
-sw.onclick = () => { if (on) return; click(); sw.classList.add('go'); on = true; onAt = performance.now()/1000; root.classList.add('on'); bulb.visible = threads.visible = true; setTimeout(() => { sw.hidden = true; say('Move the light'); }, 900);
+sw.onclick = () => { if (on) return; click(); sw.classList.add('go'); on = true; onAt = performance.now()/1000; root.classList.add('on'); bulb.visible = threads.visible = true; setTimeout(() => { sw.hidden = true; say(matchMedia('(pointer:fine)').matches ? 'Move the light to either side' : 'Drag the light to either side'); }, 900);
   if (room) Object.assign(man, { mode:'enter', curl:0, goal:1, x:-15 }); };
 
 let ratio = Math.min(devicePixelRatio, 1.5), slow = 0;
@@ -239,9 +248,14 @@ function frame() {
   if (flight < 1) { flight = Math.min(1, flight + dt/(calm ? .5 : FLY)); place(flight); }
   // left alone, the light finds the shadows by itself
   if (on) { idle += dt; if (idle > 6) { const s = calm || ((idle-6)/6 % 2) < 1 ? -1 : 1; aim.set(s*LX, 0); } }
-  let spot = 0; for (const s of [-1,1]) if (on && flight > .55 && Math.hypot((aim.x-s*LX)/1.25, aim.y/1.35) < 1) spot = s;
-  const tx = spot ? spot*LX : aim.x, ty = spot ? 0 : aim.y, k1 = idle > 6 ? 14 : 70, k2 = idle > 6 ? 7.5 : 15;
+  const follow = on && ptr.has && idle <= 6; let tz = LZ; if (follow && wide()) { pointerWorld(hit); aim.set(hit.x, hit.y); tz = hit.z; }
+  // narrow screens: the camera follows the bulb, so the pointer steers it with extra reach instead of sitting on it
+  else if (follow) aim.set(clamp((ptr.x/innerWidth*2-1)*7, -7.5, 7.5), clamp((1-ptr.y/innerHeight*2)*5.5+CY, -3.2, 4.6));
+  // anywhere near a shadow's sweet spot, the bulb is pulled into it (not while pointing at a button)
+  let spot = 0, pull = 0; if (on && flight > .55 && !(follow && ptr.ui)) for (const s of [-1,1]) { const p = 1 - smoothstep(Math.hypot(aim.x-s*LX, aim.y*1.15), 1.7, 3.9); if (p > pull) { pull = p; spot = s; } }
+  const tx = lerp(aim.x, spot*LX, pull), ty = lerp(aim.y, 0, pull), k1 = idle > 6 ? 14 : follow ? 260 : 70, k2 = idle > 6 ? 7.5 : follow ? 30 : 15; tz = lerp(tz, LZ, pull);
   for (let i = 0; i < 4; i++) { const h = dt/4; vel.x += ((tx-L.x)*k1 - vel.x*k2)*h; vel.y += ((ty-L.y)*k1 - vel.y*k2)*h; L.x += vel.x*h; L.y += vel.y*h; }
+  L.z += (tz-L.z)*(1-Math.exp(-dt*24));
   const near = spot && flight === 1 && Math.hypot(L.x-spot*LX, L.y) < .06 ? spot : 0;
   if (near && near !== lock) { if (!beatOn) { const f = [110,123.5,130.8,146.8,164.8,174.6,196,220,246.9,261.6][room%10]; tone(f,.2,1.6); tone(f*(near<0?1.5:2),.09,1.9); } held = 0; }
   lock = near; held = lock ? held+dt : 0; focus += ((lock?1:0)-focus)*(1-Math.exp(-dt*7));
@@ -258,9 +272,9 @@ function frame() {
   point.position.copy(L); point.color.copy(c).lerp(WARM,.3); point.intensity = flick*2.6*(1+pulse*.3); fill.intensity = flick*.35;
   bulb.position.copy(L); glow.material.color.copy(c).lerp(WARM,.35); glow.material.opacity = flick; glow.scale.setScalar(3.6+pulse*1.6); glass.color.copy(WARM).lerp(c,.25).multiplyScalar(flick*1.3);
   // frame the shadow; on a phone the camera follows it almost fully
-  const z = Math.max(34, (OFF-K()+W/2+.8)/(Math.tan(12*Math.PI/180)*camera.aspect)); camera.position.set(-L.x/LX*K(), CY+.15+L.y*.06, z); camera.lookAt(camera.position.x, CY, 0);
+  frameCam(L.x, L.y);
   renderer.setRenderTarget(rt); renderer.setClearColor(0,0); renderer.clear(); renderer.render(shadowScene, flat); renderer.setRenderTarget(null); renderer.render(scene, camera);
 }
 renderer.setAnimationLoop(frame);
-if (location.hostname === '127.0.0.1') window.dev = { snap: () => { frame(); return renderer.domElement; }, go, stats: () => ({ room, lock, ratio, slow, man: { ...man }, found: ROOMS.map(r => r.found.size) }) };
+if (location.hostname === '127.0.0.1') window.dev = { snap: () => { frame(); return renderer.domElement; }, go, stats: () => ({ room, lock, ratio, slow, man: { ...man }, found: ROOMS.map(r => r.found.size), bulb: (v => [Math.round((v.x+1)/2*innerWidth), Math.round((1-v.y)/2*innerHeight)])(U.uL.value.clone().project(camera)), L: U.uL.value.toArray().map(n => +n.toFixed(2)) }) };
 }
